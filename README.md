@@ -1,19 +1,20 @@
 # CyberRef
 
-**Fast, offline command reference for cybersecurity practitioners.**
+**Fast, offline command reference and scenario trainer for cybersecurity practitioners.**
 
 Single binary. No install. No server. No internet required.
+
+Built by [ToyotechICT Solutions](https://toyotechict.com.ng).
 
 ---
 
 ## What is CyberRef?
 
-CyberRef is a searchable command reference for cybersecurity work — pentesting, blue team,
-SOC, and Linux administration. It serves a modern web UI on `localhost` from a single
-executable. Everything is embedded: the interface, the dataset, the styling. It runs fully
-offline, which makes it usable in air-gapped labs, isolated VMs, and from a USB stick.
-
-Built by [ToyotechICT Solutions](https://toyotechict.com.ng).
+CyberRef is a searchable command reference **and** a guided scenario trainer for
+cybersecurity work — pentesting, blue team, SOC, and Linux administration. It serves a
+modern web UI on `localhost` from a single executable. Everything is embedded: the
+interface, the datasets, the styling. It runs fully offline, which makes it usable in
+air-gapped labs, isolated VMs, and from a USB stick.
 
 ---
 
@@ -24,11 +25,11 @@ Grab the latest `cyberref.exe` from the
 
 ---
 
-## Run it
+## Run It
 
 1. Double-click `cyberref.exe`
 2. Your default browser opens to `http://localhost:8787`
-3. Use it — search, browse, copy commands
+3. Use it — search, browse, copy commands, run scenarios
 4. Press **Ctrl+C** in the console window to stop
 
 That's it. No configuration, no first-run setup, nothing to install.
@@ -42,23 +43,90 @@ text
 
 ---
 
-## Features
+## What's Inside
 
-- 🔍 **Instant fuzzy search** across commands, descriptions, and tools
-- 📋 **Placeholder substitution** — commands like `nmap -A -p- {TARGET}` prompt you for
-  values inline; type once, reuse everywhere
-- 💾 **Persistent values** — your lab IPs, domains, and usernames are remembered between
-  sessions
-- 🎨 **Modern dark UI** — clean, responsive, keyboard-friendly
-- ⚡ **Zero dependencies** — a single `.exe`, nothing else
-- 📡 **Fully offline** — works with no network, in air-gapped environments
+### 📖 Command Reference
 
-### Keyboard shortcuts
+**25 categories, ~600 Linux / Kali commands** with descriptions, notes, and danger flags.
+
+Highlights include:
+
+- **Netcat & Shells** — listen, connect, scan, transfer, bind/reverse shells
+- **Reverse Shell One-Liners** — bash, python, perl, php, ruby, powershell, socat
+- **Tunneling & Pivoting** — SSH forwards, chisel, socat, proxychains
+- **Security tools** — nmap, sqlmap, hydra, hashcat, gobuster, and more
+- File operations, networking, permissions, processes, package management, and more
+
+### 🎯 Scenarios & Labs
+
+**15 guided workflows** covering the full attack lifecycle — mapped to the Cyber Kill
+Chain, MITRE ATT&CK, and the CIA triad:
+
+- **Brute Force SSH** — credential access
+- **SQL Injection → Database Dump** — web exploitation
+- **Password Hash Cracking** — post-compromise
+- **FTP Anonymous Login** — misconfiguration
+- **SYN Flood DoS** — availability attack
+- **Password Spraying (AD)** — credential access without lockouts
+- **Web Directory Brute Force** — reconnaissance
+- **Slowloris DoS** — application-layer DoS
+- **XSS → Session Hijacking** — client-side exploitation
+- **XXE Injection** — XML external entity file read + SSRF
+- **SMB Relay Attack** — NTLM relay via forced authentication
+- **Kerberoasting** — service account credential extraction
+- **Linux Privilege Escalation** — SUID, sudo, cron, and PATH hijacking
+- **Reverse Shell Establishment** — from RCE to interactive session
+- **Log Analysis & Detection Engineering** — blue-team detection scenario
+
+Each scenario includes:
+
+- Narrative overview and prerequisites
+- Step-by-step commands with rationale and expected output
+- CIA triad impact analysis
+- Defense guidance — hardening, detection, response
+- MITRE ATT&CK references
+- **Purple team notes** connecting attack to detection in practice
+
+### 🔵 Blue-Team Content
+
+Scenarios can include:
+
+- **Log Sources** — where the attack appears, with pattern matching
+- **SIEM Queries** — ready-to-run Splunk, Elastic, Wazuh queries
+- **Purple Team Notes** — how to run an attack and observe its detection
+
+### 📋 Placeholder Substitution
+
+Commands with `{TARGET}`, `{USER}`, `{DOMAIN}` prompt you for values inline. Type once,
+reuse everywhere. Values persist across sessions.
+
+### ⭐ Favorites & Recents
+
+Star any command or scenario. See your last 20 opens and copies in the sidebar. Persisted
+across reloads and restarts.
+
+### 🎛️ Filters
+
+Narrow the scenario list by Kill Chain phase, CIA impact, or difficulty.
+
+### ⌘ Command Palette
+
+Press `Ctrl+K` anywhere to search commands, scenarios, or run quick actions.
+
+### ⬇ Export Scenarios as `.sh`
+
+Any scenario can be downloaded as a runnable bash script, with your placeholder values
+already substituted and defense notes included as comments.
+
+---
+
+## Keyboard Shortcuts
 
 | Key | Action |
 |---|---|
 | `/` | Focus the search box |
-| `Esc` | Clear the search |
+| `Ctrl+K` | Open the command palette |
+| `Esc` | Clear the search / close the palette |
 | `Ctrl+C` | Stop the server |
 
 ---
@@ -73,7 +141,7 @@ inputs under the command. Fill them in once:
 - The **Preview** line shows the final command with your values substituted
 - The **Copy** button copies the substituted version — paste-ready
 - Values are **shared across all commands** using the same token
-- Values **persist** across page reloads and restarts (stored in your browser)
+- Values **persist** across page reloads and restarts
 
 To clear all saved values, open your browser DevTools console and run:
 
@@ -83,7 +151,13 @@ localStorage.removeItem("cyberref.placeholders");
 Search
 
 Just start typing in the search box. Results are ranked by relevance and updated live.
-Press Esc or click the × to clear and return to browsing.
+Both commands and scenarios are searched; results are split into two sections.
+Purple team exercises
+
+For any attack scenario, run the attack in one terminal and watch the corresponding
+detection (from the Purple Team Notes and SIEM Queries sections) in another. The gap
+between "attack happened" and "alert fired" is your detection latency — measure it,
+then reduce it.
 Windows SmartScreen Notice
 
 Windows may show a "Windows protected your PC" warning the first time you run
@@ -107,45 +181,7 @@ Feedback
 
 About
 
-CyberRef is developed by ToyotechICT Solutions. The public repository here hosts binary
+CyberRef is developed by ToyotechICT Solutions. This public repository hosts binary
 releases only. Source is maintained privately.
 
 © ToyotechICT Solutions. All rights reserved.
-text
-
-
----
-
-## Notes on the README
-
-1. **`screenshot.png`** — drop a screenshot of the running app at the repo root with that
-   name. If you don't have one yet, either remove the image line or leave it until you add
-   the file (broken images look unpolished, so I recommend adding the screenshot first).
-2. **Issue tracker** — this README points issues at `cyberref-releases` repo. That works
-   fine — the issues tab on a public repo is a good place for user feedback.
-3. **No build instructions** — intentional. This repo is for consumers, not contributors.
-4. **Link to `toyotechict.com.ng`** — swap if you'd rather point elsewhere.
-
----
-
-## Setting Up the Public Repo — Quick Steps
-
-1. On GitHub, click **New repository**
-2. Name it `cyberref-releases` (or `cyberref-downloads`, your choice)
-3. Set it to **Public**
-4. Check **Add a README file**
-5. Click **Create repository**
-6. Replace the default README with the one above
-7. Upload `screenshot.png` (optional but recommended)
-8. Go to **Releases** → **Draft a new release**
-9. **Tag**: `v0.2.0`, **Title**: `CyberRef v0.2.0`
-10. Paste the release description from earlier
-11. Drag `cyberref.exe` into the binaries box
-12. **Publish release**
-
-Now `cyberref.exe` is publicly downloadable, while your source stays private.
-
----
-
-If you want, I can also write a shorter **one-paragraph release description** to go with the
-v0.2.0 release on this new repo, tailored to first-time visitors. Just say the word.
